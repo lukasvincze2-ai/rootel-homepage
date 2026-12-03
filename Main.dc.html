@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Rootel – instantná káva s vlákninou</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#351904}a:hover{color:#9A5B00}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #E08D00;outline-offset:3px}
+@keyframes rtMarq{to{transform:translateX(-50%)}}
+.rt-marq{animation:rtMarq 40s linear infinite}
+.rt-track{scrollbar-width:none}.rt-track::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){.rt-marq{animation:none}}
+@media (max-width:960px){.rt-nav{display:none!important}}
+@media (max-width:640px){.rt-hide-sm{display:none!important}.rt-gastro-ov{background:rgba(0,0,0,.45)!important}}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #351904; background: #ffffff; min-width: 0; overflow-x: clip">
+
+<div style="background: #351904; color: #F3EEEA; font-size: 13px; font-weight: 500; padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; line-height: 17px">
+<span>3,7 g vlákniny v porcii</span>
+<span>3 druhy rozpustnej vlákniny</span>
+<span class="rt-hide-sm">Bez pridaného cukru</span>
+<span class="rt-hide-sm">Doručenie do 2 dní</span>
+</div>
+
+<header style="background: #ffffff; border-bottom: 1px solid #ECE4DC">
+<div style="max-width: 1224px; margin: 0 auto; padding: 0 24px; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#top" aria-label="Rootel – domov" style="display: flex; align-items: flex-start; gap: 2px; text-decoration: none; color: #351904">
+<img src="./assets/8f6a179de74798ab5547f3aaf777e328.svg" alt="Rootel" style="display: block; height: 34px; width: auto">
+<span style="font-size: 10px; line-height: 10px; margin-top: -4px">®</span>
+</a>
+<nav class="rt-nav" aria-label="Hlavná navigácia" style="display: flex; gap: 28px; font-size: 15px">
+<a href="#top" style="text-decoration: none">Káva</a>
+<a href="#vlaknina" style="text-decoration: none">Spoznajte svoje korene</a>
+<a href="#recepty" style="text-decoration: none">Recepty</a>
+<a href="#gastro" style="text-decoration: none">Gastro</a>
+<a href="#blog" style="text-decoration: none">Blog</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="Hľadať" style="width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: #351904; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg></button>
+<button type="button" aria-label="Môj účet" style="width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: #351904; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"></path></svg></button>
+<button type="button" aria-label="Košík" style="width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: #351904; padding: 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></button>
+<a href="#kupit" class="rt-hide-sm" style="margin-left: 10px; display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 999px; background: #351904; color: #F3EEEA; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap">Kúpiť ROOTEL</a>
+</div>
+</div>
+</header>
+
+<section id="top" style="background: #F3EEEA; padding: 76px 0 90px">
+<div style="max-width: 1224px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 48px">
+<div style="flex: 1 1 520px; max-width: 560px; min-width: 0">
+<span style="position: relative; display: inline-block; padding: 9px 44px 9px 18px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 14px">
+<svg aria-hidden="true" viewBox="0 0 280 32" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0"><path d="M5 6C40 2 120 5 200 3C232 2 262 4 278 1L266 8L279 11L265 15L277 19L262 23L273 30C210 28 120 31 60 29C32 30 14 28 2 31L8 24L1 19L7 14L2 10Z" fill="#E08D00"></path><path d="M250 5L280 4M244 27L276 29M258 16L280 16" stroke="#E08D00" stroke-width="1.5"></path></svg>
+<span style="position: relative">Instantná káva s vlákninou</span>
+</span>
+<h1 style="margin: 22px 0 0; font-family: 'DM Serif Display', serif; font-weight: 600; font-size: 44px; line-height: 1.04; letter-spacing: -0.01em; color: #351904">Vaša káva.<br>S vlákninou navyše.</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 31px; color: #351904; max-width: 530px">ROOTEL je instantná káva so zmesou troch rozpustných vláknin. Jedno vrecúško po jedle a do dňa si pridáte 3,7 g vlákniny – bez nového zvyku, len s vašou obvyklou kávou.</p>
+<p style="margin: 18px 0 0; font-size: 15px; line-height: 25px; color: #6B5443; max-width: 540px">A ten priateľ? Tak v Rooteli hovoríme črevnému mikrobiómu. <a href="#vlaknina" style="font-weight: 700; color: #351904">Vysvetlíme nižšie</a></p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#kupit" style="display: inline-flex; align-items: center; height: 58px; padding: 0 30px; border-radius: 999px; background: #351904; color: #F3EEEA; font-size: 15px; font-weight: 700; letter-spacing: .02em; text-decoration: none; text-transform: uppercase">Kúpiť od 1,49 € / porcia</a>
+<a href="#vlaknomer" style="display: inline-flex; align-items: center; height: 58px; padding: 0 28px; border-radius: 999px; border: 1.5px solid #351904; color: #351904; font-size: 15px; font-weight: 700; letter-spacing: .02em; text-decoration: none; text-transform: uppercase">Spočítať moju vlákninu</a>
+</div>
+<ul style="margin: 40px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 14px 28px; font-size: 15px; line-height: 20px; max-width: 520px">
+<li style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>3,7 g vlákniny v porcii</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>15,5 kcal</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Bez pridaného cukru</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>S kofeínom aj bez</li>
+</ul>
+</div>
+<div style="flex: 0 1 474px; min-width: 0; display: flex; justify-content: center; margin-right: -2px">
+<div style="position: relative; width: min(470px, 100%); aspect-ratio: 1 / 1">
+<img src="./assets/31a10ba2990677666632e6346874044f.svg" alt="Ilustrácia: pohár kávy s jemnou penou" style="display: block; width: 100%; height: 100%">
+<span style="position: absolute; left: 66%; top: 6.6%; display: flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; background: #ffffff; box-shadow: 0 8px 22px rgba(53,25,4,.12); font-size: 14px; font-weight: 700; white-space: nowrap">Veľmi jemná pena</span>
+<span style="position: absolute; left: -1%; top: 46%; display: flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; background: #ffffff; box-shadow: 0 8px 22px rgba(53,25,4,.12); font-size: 14px; font-weight: 700; white-space: nowrap">Káva, ktorú poznáte</span>
+<span style="position: absolute; right: -0.5%; top: 86.5%; display: flex; align-items: center; height: 43px; padding: 0 18px; border-radius: 999px; background: #351904; color: #F3EEEA; font-size: 14px; font-weight: 700; white-space: nowrap">+ 3 druhy vlákniny</span>
+</div>
+</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="background: #351904; color: #F3EEEA; overflow: hidden; height: 70px; display: flex; align-items: center">
+<div class="rt-marq" style="display: flex; flex: none; white-space: nowrap; font-family: 'DM Serif Display', serif; font-size: 26px; line-height: 1">
+<div style="display: flex; align-items: center; gap: 44px; padding-right: 44px">
+<span>Káva pre nás</span><span style="color: #E08D00; font-size: 18px">•</span><span>Vláknina pre nášho priateľa</span><span style="color: #E08D00; font-size: 18px">•</span><span>3,7 g vlákniny v porcii</span><span style="color: #E08D00; font-size: 18px">•</span><span>Bez pridaného cukru</span><span style="color: #E08D00; font-size: 18px">•</span><span>S kofeínom aj bez</span><span style="color: #E08D00; font-size: 18px">•</span>
+</div>
+<div style="display: flex; align-items: center; gap: 44px; padding-right: 44px">
+<span>Káva pre nás</span><span style="color: #E08D00; font-size: 18px">•</span><span>Vláknina pre nášho priateľa</span><span style="color: #E08D00; font-size: 18px">•</span><span>3,7 g vlákniny v porcii</span><span style="color: #E08D00; font-size: 18px">•</span><span>Bez pridaného cukru</span><span style="color: #E08D00; font-size: 18px">•</span><span>S kofeínom aj bez</span><span style="color: #E08D00; font-size: 18px">•</span>
+</div>
+</div>
+</div>
+
+<section id="vlaknina" style="background: #ffffff; padding: clamp(64px, 8vw, 116px) 0 clamp(64px, 8vw, 112px)">
+<div style="max-width: 1224px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 72px">
+<div style="flex: 1 1 520px; max-width: 600px; min-width: 0">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #9A5B00">01 — Know your fibre</p>
+<h2 style="margin: 16px 0 0; font-family: 'DM Serif Display', serif; font-weight: 600; font-size: 44px; line-height: 1.08; letter-spacing: -0.01em">Vláknina patrí na tanier.<br>Každý deň.</h2>
+<p style="margin: 24px 0 0; font-size: 17px; line-height: 28.5px">Vláknina je časť rastlinnej potravy, ktorú telo nedokáže samo stráviť. Je prirodzenou súčasťou pestrej a vyváženej stravy – v obilninách, strukovinách, orechoch, ovocí aj zelenine.</p>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 28.5px">Európsky úrad pre bezpečnosť potravín (EFSA) považuje za primeraný príjem pre dospelých <strong>25 g denne</strong>. Väčšina dospelých v Európe však zje <strong>menej</strong>.</p>
+<p style="margin: 28px 0 0; font-size: 16px; font-weight: 700"><a href="#vnutri">Viac o vláknine →</a></p>
+</div>
+<div style="flex: 1 1 420px; max-width: 512px; min-width: 0; display: flex; flex-direction: column; gap: 17px">
+<div style="display: flex; align-items: center; gap: 22px; padding: 26px 32px; background: #F3EEEA; border-radius: 22px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#351904" stroke-width="1.5" stroke-linejoin="round" style="flex: none"><path d="M12 22V7"></path><path d="M12 7c-2-1-3-2.8-3-5 2 .9 3 2.8 3 5zm0 0c2-1 3-2.8 3-5-2 .9-3 2.8-3 5z"></path><path d="M12 12c-2.4-.4-4-2.2-4-4.6 2.4.4 4 2.2 4 4.6zm0 0c2.4-.4 4-2.2 4-4.6-2.4.4-4 2.2-4 4.6z"></path><path d="M12 17c-2.4-.4-4-2.2-4-4.6 2.4.4 4 2.2 4 4.6zm0 0c2.4-.4 4-2.2 4-4.6-2.4.4-4 2.2-4 4.6z"></path></svg>
+<div><h3 style="margin: 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">Je v rastlinnej strave</h3><p style="margin: 4px 0 0; font-size: 14px; line-height: 22px; color: #6B5443">Obilniny, strukoviny, orechy, ovocie, zelenina.</p></div>
+</div>
+<div style="display: flex; align-items: center; gap: 22px; padding: 26px 32px; background: #F3EEEA; border-radius: 22px; margin-left: 48px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#351904" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M12 3s-6 7-6 11.2a6 6 0 0 0 12 0C18 10 12 3 12 3z"></path><path d="M9.6 14.6a2.6 2.6 0 0 0 2.4 2.6"></path></svg>
+<div><h3 style="margin: 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">Nie je len jedna</h3><p style="margin: 4px 0 0; font-size: 14px; line-height: 24px; color: #6B5443">Rozpustná sa rozpúšťa vo vode, nerozpustná nie. Každý druh má iný pôvod.</p></div>
+</div>
+<div style="display: flex; align-items: center; gap: 22px; padding: 26px 32px; background: #351904; color: #F3EEEA; border-radius: 22px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E08D00" stroke-width="1.6" style="flex: none"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5.5"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+<div><h3 style="margin: 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">25 g denne</h3><p style="margin: 4px 0 0; font-size: 14px; line-height: 22px">Primeraný príjem pre dospelých podľa EFSA.</p></div>
+</div>
+</div>
+</div>
+
+<div id="vlaknomer" style="margin-top: clamp(72px, 8.5vw, 122px)">
+<div style="text-align: center; max-width: 760px; margin: 0 auto">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #9A5B00">02 — Vláknomer</p>
+<h2 style="margin: 14px 0 0; font-family: 'DM Serif Display', serif; font-weight: 600; font-size: 44px; line-height: 1.08; letter-spacing: -0.01em">Koľko vlákniny ste dnes zjedli?</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 29px; color: #6B5443">EFSA odporúča dospelým 25 g vlákniny denne. Ťuknite, čo ste dnes jedli, a uvidíte, koľko vám chýba.</p>
+</div>
+<div style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 2 1 560px; min-width: 0; background: #F3EEEA; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 40px 32px 36px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase">Dnes som jedol / jedla</p>
+<div role="group" aria-label="Čo ste dnes jedli" style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="8">
+<button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.toggle}}" style="display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: {{c.bg}}; color: {{c.fg}}; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: {{c.weight}}">{{c.label}}<span style="font-size: 12px; font-weight: 700">{{c.grams}}</span></button>
+</sc-for>
+</div>
+<div style="height: 1px; background: #DCD0C4; margin: 22px 0"></div>
+<button type="button" aria-pressed="{{rootelPressed}}" onClick="{{toggleRootel}}" style="display: inline-flex; align-items: center; gap: 14px; height: 56px; padding: 0 24px; border-radius: 999px; border: 1.5px solid {{rootelBorder}}; background: {{rootelBg}}; color: #351904; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700">
+<span style="width: 24px; height: 24px; border: 1.5px solid #351904; border-radius: 6px; display: grid; place-items: center">
+<sc-if value="{{rootel}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#351904" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+</span>
++ 1 ROOTEL po obede <span style="font-size: 12px">3,7 g</span>
+</button>
+<p style="margin: 22px 0 0; font-size: 13px; line-height: 21px; color: #6B5443">Orientačné hodnoty pre bežné porcie. ROOTEL ovocie, zeleninu ani celozrnné potraviny nenahrádza – je doplnkom pestrej stravy.</p>
+</div>
+</div>
+<div aria-live="polite" style="flex: 1 1 400px; min-width: 0; background: #351904; color: #F3EEEA; border-radius: 28px; padding: 40px 36px 36px; display: flex; flex-direction: column">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #F6D9A6">Váš dnešok</p>
+<p style="margin: 18px 0 0; font-family: 'DM Serif Display', serif; font-size: clamp(72px, 8vw, 100px); line-height: .95; letter-spacing: -0.01em">{{total}} g</p>
+<p style="margin: 10px 0 0; font-size: 17px">z odporúčaných 25 g</p>
+<div role="img" aria-label="{{barLabel}}" style="margin-top: 32px; height: 21px; border-radius: 999px; background: #5A3A24; overflow: hidden; display: flex">
+<div style="width: {{foodPct}}%; background: #F3EEEA; transition: width .3s"></div>
+<div style="width: {{rootelPct}}%; background: #E08D00; transition: width .3s"></div>
+</div>
+<div style="margin-top: 12px; display: flex; gap: 18px; font-size: 13px">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #F3EEEA"></span>z jedla</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 9px; height: 9px; border-radius: 50%; background: #E08D00"></span>z Rootelu</span>
+</div>
+<p style="margin: 40px 0 0; font-family: 'DM Serif Display', serif; font-size: 28px; line-height: 1.2">{{result}}</p>
+<div style="flex: 1; min-height: 28px"></div>
+<sc-if value="{{rootel}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px"><a href="#kupit" style="display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 999px; background: #E08D00; color: #351904; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap">Kúpiť ROOTEL od 1,49 € / porcia</a><span style="font-size: 13px; color: #E9DFD6">Doručenie do 2 dní</span></div></sc-if>
+<sc-if value="{{rootelOff}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{addRootel}}" style="align-self: flex-start; height: 54px; padding: 0 26px; border: 0; border-radius: 999px; background: #E08D00; color: #351904; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700">Pridať ROOTEL do dňa</button></sc-if>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="vnutri" style="background: #351904; color: #F3EEEA; padding: clamp(64px, 8vw, 116px) 0 clamp(64px, 8vw, 115px)">
+<div style="max-width: 1224px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #F6D9A6">03 — Inside Rootel</p>
+<h2 style="margin: 16px 0 0; font-family: 'DM Serif Display', serif; font-weight: 600; font-size: 44px; line-height: 1.08; letter-spacing: -0.01em">Nie každá vláknina je<br>rovnaká.</h2>
+</div>
+<p style="flex: 0 1 476px; min-width: 0; margin: 0 0 6px; font-size: 16.5px; line-height: 27px; color: #f3eeea">Vlákniny sa líšia pôvodom, molekulovou štruktúrou, rozpustnosťou aj viskozitou. <span style="color: rgb(246, 217, 166)">Rootel spája tri odlišné vlákninové suroviny v jednej receptúre.</span></p>
+</div>
+<div style="margin-top: 60px; position: relative; border: 2px dashed rgba(224,141,0,.6); border-radius: 32px; padding: 52px clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px)">
+<div style="position: absolute; top: 0; left: clamp(16px, 3vw, 32px); transform: translateY(-50%); display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #351904">
+<span style="font-family: 'DM Serif Display', serif; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.2; color: #E08D00; white-space: nowrap">V každom vrecúšku</span>
+<img src="./assets/84f70960892aa0382387868e8c50ba51.svg" alt="Rootel" style="display: block; height: 28px; width: auto">
+</div>
+<span class="rt-hide-sm" style="position: absolute; top: 0; right: clamp(16px, 3vw, 32px); transform: translateY(-50%); padding: 7px 14px; border-radius: 999px; background: #E08D00; color: #351904; font-size: 13px; font-weight: 700; white-space: nowrap">3 vlákniny + káva + vitamín C</span>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<article style="flex: 1 1 300px; min-width: 0; background: #472610; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<img src="./assets/f92e4a3635684545b3e97a15171e8af6.jpg" alt="Biely prášok v drevenej lyžici" style="display: block; width: 100%; height: 200px; object-fit: cover">
+<div style="flex: 1; padding: 24px 28px 26px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: flex-start; gap: 18px">
+<div><h3 style="margin: 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 22px; line-height: 28px">PHGG</h3><p style="margin: 2px 0 0; font-size: 12px; font-weight: 700; color: #F6D9A6">SolFiber®</p></div>
+</div>
+<p style="margin: 18px 0 0; font-size: 15px; line-height: 24px; color: #EFE6DD">Čiastočne hydrolyzovaná guarová guma. Získava sa z guarovej rastliny a čiastočná hydrolýza mení jej molekulovú štruktúru a fyzikálne vlastnosti.</p>
+<span style="margin-top: auto; padding-top: 14px"><span style="display: inline-block; padding: 5px 12px; border: 1px solid rgba(243,238,234,.4); border-radius: 999px; font-size: 12.5px; font-weight: 500">Pôvod: guarová rastlina</span></span>
+</div>
+</article>
+<article style="flex: 1 1 300px; min-width: 0; background: #472610; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<img src="./assets/f4a15d12e164a215417f9788c4679c1f.jpg" alt="Akácia v savane" style="display: block; width: 100%; height: 200px; object-fit: cover">
+<div style="flex: 1; padding: 24px 28px 26px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: flex-start; gap: 18px">
+<div><h3 style="margin: 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 22px; line-height: 28px">Akáciová vláknina</h3><p style="margin: 2px 0 0; font-size: 12px; font-weight: 700; color: #F6D9A6">Emulgold™ Fibre</p></div>
+</div>
+<p style="margin: 18px 0 0; font-size: 15px; line-height: 24px; color: #EFE6DD">Rastlinná vláknina z akácie, známa aj ako arabská guma. V potravinárstve sa využíva pre dobrú rozpustnosť vo vode.</p>
+<span style="margin-top: auto; padding-top: 14px"><span style="display: inline-block; padding: 5px 12px; border: 1px solid rgba(243,238,234,.4); border-radius: 999px; font-size: 12.5px; font-weight: 500">Pôvod: akácia</span></span>
+</div>
+</article>
+<article style="flex: 1 1 300px; min-width: 0; background: #472610; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<img src="./assets/947b3b3b3cf9d9e4873dafb309ff4ee9.jpg" alt="Kukuričné klasy" style="display: block; width: 100%; height: 200px; object-fit: cover">
+<div style="flex: 1; padding: 24px 28px 26px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: flex-start; gap: 18px">
+<div><h3 style="margin: 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 22px; line-height: 28px">Rezistentný maltodextrín</h3><p style="margin: 2px 0 0; font-size: 12px; font-weight: 700; color: #F6D9A6">Fibersol®-2</p></div>
+</div>
+<p style="margin: 18px 0 0; font-size: 15px; line-height: 24px; color: #EFE6DD">Špecificky upravená forma škrobu. Vďaka svojej štruktúre odoláva tráveniu v tenkom čreve a radí sa medzi rozpustné vlákniny.</p>
+<span style="margin-top: auto; padding-top: 14px"><span style="display: inline-block; padding: 5px 12px; border: 1px solid rgba(243,238,234,.4); border-radius: 999px; font-size: 12.5px; font-weight: 500">Pôvod: škrob</span></span>
+</div>
+</article>
+</div>
+<div style="margin-top: 17px; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; align-items: center; gap: 20px; padding: 28px 32px; border: 1px solid rgba(246,217,166,.32); border-radius: 22px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F3EEEA" stroke-width="1.5" stroke-linecap="round" style="flex: none"><ellipse cx="12" cy="12" rx="6.5" ry="9" transform="rotate(-18 12 12)"></ellipse><path d="M10.2 3.6c3.4 2.8-.8 8.8 1.4 13.2.6 1.2 1.6 2.2 2.6 2.9"></path></svg>
+<div><h3 style="margin: 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">+ Instantná káva</h3><p style="margin: 4px 0 0; font-size: 15px; line-height: 24px; color: #EFE6DD">Chuť, ktorú poznáte. S kofeínom aj bez kofeínu.</p></div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; align-items: center; gap: 20px; padding: 26px 32px; border: 1px solid rgba(246,217,166,.32); border-radius: 22px">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F3EEEA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="14.5" r="6.5"></circle><path d="M12 8V4.5"></path><path d="M12 5.5c1.4-1.9 3.8-2.2 5.2-1.1-1.4 1.6-3.6 1.8-5.2 1.1z"></path></svg>
+<div><h3 style="margin: 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">+ Vitamín C z aceroly</h3><p style="margin: 4px 0 0; font-size: 15px; line-height: 24px; color: #EFE6DD">80 mg v porcii (100 % RHP*). Vitamín C prispieva k normálnej funkcii imunitného systému a k zníženiu únavy a vyčerpania.</p></div>
+</div>
+</div>
+</div>
+<p style="margin: 18px 0 0; font-size: 13px; line-height: 20px; color: rgba(243,238,234,.72)">* RHP – referenčná hodnota príjmu. Dôležitá je pestrá a vyvážená strava a zdravý životný štýl.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px">
+<a href="#kupit" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; border-radius: 999px; background: #E08D00; color: #351904; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap">Vyskúšať ROOTEL</a>
+<span style="font-size: 15px; line-height: 24px; color: #E9DFD6">Od 1,49 € za porciu · S kofeínom aj bez · Doručenie do 2 dní</span>
+</div>
+</div>
+</section>
+
+<section style="background: #F3EEEA; padding: clamp(64px, 8vw, 116px) 0 clamp(64px, 8vw, 112px)">
+<div style="max-width: 1224px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 40px">
+<div style="flex: 1 1 560px; min-width: 0; max-width: 640px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #9A5B00">04 — The fibre ritual</p>
+<h2 style="margin: 16px 0 0; font-family: 'DM Serif Display', serif; font-weight: 600; font-size: 44px; line-height: 1.08; letter-spacing: -0.01em">Deň s Rootelom</h2>
+<p style="margin: 18px 0 0; font-size: 18px; line-height: 29px; color: #4A3324">Rootel si dáte tam, kde by ste si dali kávu. Ráno, cez prestávku aj poobede – a večer bez kofeínu.</p>
+</div>
+<ol aria-label="Príprava" style="margin: 0 0 4px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px; font-weight: 700">
+<li style="display: flex; align-items: center; height: 42px; padding: 0 17px; background: #ffffff; border-radius: 999px">1 vrecúško</li>
+<li aria-hidden="true" style="color: #9A5B00">→</li>
+<li style="display: flex; align-items: center; height: 42px; padding: 0 17px; background: #ffffff; border-radius: 999px">voda ~70 °C</li>
+<li aria-hidden="true" style="color: #9A5B00">→</li>
+<li style="display: flex; align-items: center; height: 42px; padding: 0 17px; background: #ffffff; border-radius: 999px">premiešať</li>
+</ol>
+</div>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px">
+<article style="flex: 1 1 240px; min-width: 0; position: relative; display: flex; flex-direction: column; background: #351904; color: #F3EEEA; border-radius: 22px; overflow: hidden">
+<img src="./assets/3748d4cc8dac1ab4f55c64301a49c7ca.jpg" alt="Raňajky: vafle, misky s ovocím a granolou a šálka kávy" style="display: block; width: 100%; height: 222px; object-fit: cover">
+<span style="position: absolute; top: 14px; right: 14px; transform: rotate(-7deg); padding: 5px 12px; background: #E08D00; color: #351904; border-radius: 999px; font-size: 12px; font-weight: 700">Začnite tu</span>
+<div style="padding: 0 30px 32px; display: flex; flex-direction: column">
+<p style="position: relative; align-self: flex-start; margin: -32px 0 0 -14px; padding: 14px 16px 0; background: #351904; border-radius: 14px 14px 0 0; font-family: 'DM Serif Display', serif; font-size: 44px; line-height: 1; color: #E08D00">7:30<span aria-hidden="true" style="position: absolute; top: 24px; left: -8px; width: 8px; height: 8px; background: radial-gradient(circle at 0 0, transparent 7.5px, #351904 8px)"></span><span aria-hidden="true" style="position: absolute; top: 24px; right: -8px; width: 8px; height: 8px; background: radial-gradient(circle at 100% 0, transparent 7.5px, #351904 8px)"></span></p>
+<h3 style="margin: 12px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">Ranná káva</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 24px; color: #EFE6DD">Rootel s kofeínom k raňajkám namiesto bežnej instantnej kávy.</p>
+</div>
+</article>
+<article style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; background: #ffffff; border-radius: 22px; overflow: hidden">
+<img src="./assets/277c2dfcf693d7f38160d14cc0323bdc.jpg" alt="Kolegovia pri stole v kaviarni s notebookom a kávou" style="display: block; width: 100%; height: 222px; object-fit: cover">
+<div style="padding: 0 30px 32px; display: flex; flex-direction: column">
+<p style="position: relative; align-self: flex-start; margin: -32px 0 0 -14px; padding: 14px 16px 0; background: #ffffff; border-radius: 14px 14px 0 0; font-family: 'DM Serif Display', serif; font-size: 44px; line-height: 1">10:30<span aria-hidden="true" style="position: absolute; top: 24px; left: -8px; width: 8px; height: 8px; background: radial-gradient(circle at 0 0, transparent 7.5px, #ffffff 8px)"></span><span aria-hidden="true" style="position: absolute; top: 24px; right: -8px; width: 8px; height: 8px; background: radial-gradient(circle at 100% 0, transparent 7.5px, #ffffff 8px)"></span></p>
+<h3 style="margin: 12px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">Prestávka v práci</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 24px; color: #6B5443">Vrecúško v taške, horúca voda v kuchynke. Hotovo.</p>
+</div>
+</article>
+<article style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; background: #ffffff; border-radius: 22px; overflow: hidden">
+<img src="./assets/f8c10e3a982ad7becdc3127fc07dd216.jpg" alt="Ľadová káva s mliekom v pohári" style="display: block; width: 100%; height: 222px; object-fit: cover">
+<div style="padding: 0 30px 32px; display: flex; flex-direction: column">
+<p style="position: relative; align-self: flex-start; margin: -32px 0 0 -14px; padding: 14px 16px 0; background: #ffffff; border-radius: 14px 14px 0 0; font-family: 'DM Serif Display', serif; font-size: 44px; line-height: 1">16:00<span aria-hidden="true" style="position: absolute; top: 24px; left: -8px; width: 8px; height: 8px; background: radial-gradient(circle at 0 0, transparent 7.5px, #ffffff 8px)"></span><span aria-hidden="true" style="position: absolute; top: 24px; right: -8px; width: 8px; height: 8px; background: radial-gradient(circle at 100% 0, transparent 7.5px, #ffffff 8px)"></span></p>
+<h3 style="margin: 12px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">Poobedie</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 24px; color: #6B5443">Espresso tonic s ľadom, keď máte chuť na niečo studené.</p>
+</div>
+</article>
+<article style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; background: #ffffff; border-radius: 22px; overflow: hidden">
+<img src="./assets/8b855a4ebe9539f920236c06f8ca9f02.jpg" alt="Hrnček kávy s mliekom a dve sušienky" style="display: block; width: 100%; height: 222px; object-fit: cover; object-position: center 55%">
+<div style="padding: 0 30px 32px; display: flex; flex-direction: column">
+<p style="position: relative; align-self: flex-start; margin: -32px 0 0 -14px; padding: 14px 16px 0; background: #ffffff; border-radius: 14px 14px 0 0; font-family: 'DM Serif Display', serif; font-size: 44px; line-height: 1">20:00<span aria-hidden="true" style="position: absolute; top: 24px; left: -8px; width: 8px; height: 8px; background: radial-gradient(circle at 0 0, transparent 7.5px, #ffffff 8px)"></span><span aria-hidden="true" style="position: absolute; top: 24px; right: -8px; width: 8px; height: 8px; background: radial-gradient(circle at 100% 0, transparent 7.5px, #ffffff 8px)"></span></p>
+<h3 style="margin: 12px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 20px; line-height: 26px">Večer</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 24px; color: #6B5443">Rootel bez kofeínu s teplým mliekom.</p>
+</div>
+</article>
+</div>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="#kupit" style="display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 999px; background: #351904; color: #F3EEEA; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap">Kúpiť s kofeínom</a>
+<a href="#kupit" style="display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 999px; border: 1.5px solid #351904; color: #351904; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap">Kúpiť bez kofeínu</a>
+<span style="margin-left: 6px; font-size: 15px; line-height: 24px; color: #6B5443">Ráno s kofeínom, večer bez – od 1,49 € / porcia</span>
+</div>
+</div>
+</section>
+
+<section id="recepty" style="background: #ffffff; padding: clamp(64px, 8vw, 116px) 0 clamp(64px, 8vw, 112px)">
+<div style="max-width: 1224px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="flex: 1 1 560px; min-width: 0; max-width: 640px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #9A5B00">05 — Recepty</p>
+<h2 style="margin: 16px 0 0; font-family: 'DM Serif Display', serif; font-weight: 600; font-size: 44px; line-height: 1.08; letter-spacing: -0.01em">Jeden Rootel, veľa podôb.</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 28px; color: #6B5443; max-width: 610px">Nemusí to byť vždy čierna káva. Rootel sa hodí do mlieka, s tonikom aj do letného drinku.</p>
+</div>
+<div style="display: flex; gap: 10px; margin-bottom: 2px">
+<button type="button" aria-label="Predchádzajúci recept" onClick="{{prev}}" style="width: 52px; height: 52px; display: grid; place-items: center; border: 1.5px solid #351904; border-radius: 50%; background: #ffffff; color: #351904; padding: 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<button type="button" aria-label="Ďalší recept" onClick="{{next}}" style="width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #351904; color: #F3EEEA; padding: 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+<div class="rt-track" ref="{{trackRef}}" style="margin-top: 36px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth">
+<article style="flex: 0 0 290px; scroll-snap-align: start; display: flex; flex-direction: column; background: #351904; color: #F3EEEA; border-radius: 22px; overflow: hidden">
+<img src="./assets/1b2a83374d4fc1531cea8e3f9ca7883c.jpg" alt="Cappuccino s latte art na tanieriku, pohľad zhora" style="display: block; width: 100%; height: 255px; object-fit: cover">
+<div style="padding: 24px 22px 30px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #F6D9A6">TEPLÝ</span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F6D9A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5h13v3.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"></path><path d="M16.5 9.5h1.3a2.6 2.6 0 0 1 0 5.2h-2"></path></svg></div>
+<h3 style="margin: 14px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 24px; line-height: 30px">Cappuccino</h3>
+<p style="margin: 8px 0 0; font-size: 14.5px; line-height: 22px; color: #EFE6DD">Rootel v menšom množstve vody, doplnený napeneným mliekom.</p>
+</div>
+</article>
+<article style="flex: 0 0 290px; scroll-snap-align: start; display: flex; flex-direction: column; background: #351904; color: #F3EEEA; border-radius: 22px; overflow: hidden">
+<img src="./assets/30cc4ad2da1f0470d3c7380dad29d4c9.jpg" alt="Káva s mliekom a ľadom v pohári na drevenej doske" style="display: block; width: 100%; height: 255px; object-fit: cover; object-position: center 60%">
+<div style="padding: 24px 22px 30px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #F6D9A6">TEPLÝ</span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F6D9A6" stroke-width="1.4" stroke-linejoin="round"><path d="M6.5 4h11l-1.4 16h-8.2z"></path><path d="M7 9h10"></path></svg></div>
+<h3 style="margin: 14px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 24px; line-height: 30px">Macchiato</h3>
+<p style="margin: 8px 0 0; font-size: 14.5px; line-height: 22px; color: #EFE6DD">Silný Rootel s lyžičkou mliečnej peny navrchu.</p>
+</div>
+</article>
+<article style="flex: 0 0 290px; scroll-snap-align: start; display: flex; flex-direction: column; background: #351904; color: #F3EEEA; border-radius: 22px; overflow: hidden">
+<img src="./assets/e1c617bc3be486f940b92b6aeb1273ba.jpg" alt="Ľadový nápoj s limetkou na drevenej doske" style="display: block; width: 100%; height: 255px; object-fit: cover; object-position: center 40%">
+<div style="padding: 24px 22px 30px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #F6D9A6">STUDENÝ</span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F6D9A6" stroke-width="1.4" stroke-linejoin="round"><path d="M6.5 5h11l-1.4 16h-8.2z"></path><rect x="9" y="10" width="3.4" height="3.4" rx=".6"></rect><rect x="11.6" y="14.2" width="3.4" height="3.4" rx=".6"></rect><path d="M14.5 2l-1 6"></path></svg></div>
+<h3 style="margin: 14px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 24px; line-height: 30px">Espresso tonic</h3>
+<p style="margin: 8px 0 0; font-size: 14.5px; line-height: 22px; color: #EFE6DD">Rootel rozpustený v troche vody, zaliaty tonikom s ľadom.</p>
+</div>
+</article>
+<article style="flex: 0 0 290px; scroll-snap-align: start; display: flex; flex-direction: column; background: #351904; color: #F3EEEA; border-radius: 22px; overflow: hidden">
+<img src="./assets/92a7f242e86c49369de2544cf1b16ccc.jpg" alt="Oranžový drink s ľadom v pohári na stopke" style="display: block; width: 100%; height: 255px; object-fit: cover; object-position: center 55%">
+<div style="padding: 24px 22px 30px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #F6D9A6">DRINK</span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F6D9A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10c0 5.2-2.2 9-5 9s-5-3.8-5-9z"></path><path d="M12 12v8M8.5 21h7"></path></svg></div>
+<h3 style="margin: 14px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 24px; line-height: 30px">Rootel spritz</h3>
+<p style="margin: 8px 0 0; font-size: 14.5px; line-height: 22px; color: #EFE6DD">Rootel, Aperol a sóda. Kávový aperitív na leto.</p>
+</div>
+</article>
+<article style="flex: 0 0 290px; scroll-snap-align: start; display: flex; flex-direction: column; background: #351904; color: #F3EEEA; border-radius: 22px; overflow: hidden">
+<img src="./assets/9157e08d4da977b75a4e0d4e525f160f.jpg" alt="Ľadové latte s mliekom a kávou vo vrstvách v rebrovanom pohári so slamkou" style="display: block; width: 100%; height: 255px; object-fit: cover; object-position: center 55%">
+<div style="padding: 24px 22px 30px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #F6D9A6">STUDENÝ</span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F6D9A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10l-1.3 15H8.3z"></path><path d="M7.6 12.5h8.8"></path><path d="M14 2.5l-1.2 7"></path></svg></div>
+<h3 style="margin: 14px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 24px; line-height: 30px">Ľadové latte</h3>
+<p style="margin: 8px 0 0; font-size: 14.5px; line-height: 22px; color: #EFE6DD">Rootel rozpustený v troche teplej vody, doliaty studeným mliekom a ľadom.</p>
+</div>
+</article>
+<article style="flex: 0 0 290px; scroll-snap-align: start; display: flex; flex-direction: column; background: #351904; color: #F3EEEA; border-radius: 22px; overflow: hidden">
+<img src="./assets/acdb9afaae1e7d2b43b0e523cbbec55e.jpg" alt="Káva nalievaná na zmrzlinu v pohári" style="display: block; width: 100%; height: 255px; object-fit: cover; object-position: center 45%">
+<div style="padding: 24px 22px 30px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #F6D9A6">DEZERT</span><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F6D9A6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12l-1.6 8.5H7.6z"></path><path d="M8.2 12a3.8 3.8 0 0 1 7.6 0"></path><path d="M12 3.5v3"></path></svg></div>
+<h3 style="margin: 14px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: 24px; line-height: 30px">Affogato</h3>
+<p style="margin: 8px 0 0; font-size: 14.5px; line-height: 22px; color: #EFE6DD">Guľka vanilkovej zmrzliny zaliata horúcim, silným Rootelom.</p>
+</div>
+</article>
+</div>
+
+<div id="gastro" style="margin-top: clamp(64px, 7vw, 100px); position: relative; overflow: hidden; border-radius: 28px; background: #351904; color: #ffffff; min-height: 400px; display: flex; align-items: center">
+<img src="./assets/269b09254209d0df09c0639d557bed11.jpg" alt="Usmiata baristka za pultom pri kávovare s portafiltrom v ruke" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 24%">
+<div aria-hidden="true" class="rt-gastro-ov" style="position: absolute; inset: 0; background: rgba(0,0,0,.2)"></div>
+<div style="position: relative; width: 100%; max-width: max(50%, 300px); text-shadow: 0 1px 14px rgba(0,0,0,.25); padding: clamp(44px, 5vw, 64px) 24px clamp(44px, 5vw, 64px) clamp(28px, 4.8vw, 56px)">
+<p style="margin: 0; font-size: 15px; font-weight: 600">Gastro &amp; B2B</p>
+<h3 style="margin: 16px 0 0; font-family: Cabin, sans-serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12">Pre kaviarne, reštaurácie a distribútorov</h3>
+<p style="margin: 16px 0 0; font-size: 16.5px; line-height: 27px; color: #F3EEEA">Ponúknite hosťom kávový nápoj s vlákninou. Partnerom poskytujeme veľkoobchodné ceny.</p>
+<a href="#registracia" style="margin-top: 30px; display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 999px; background: #ffffff; color: #351904; font-size: 15px; font-weight: 600; text-decoration: none">Registrácia partnera</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="faq" style="background: #F3EEEA; padding: clamp(64px, 8vw, 112px) 0 clamp(64px, 8vw, 113px)">
+<div style="max-width: 1224px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 48px">
+<div style="flex: 0 1 405px; min-width: 0">
+<h2 style="margin: 0; font-family: 'DM Serif Display', serif; font-weight: 600; font-size: 44px; line-height: 1.08; letter-spacing: -0.01em">Časté otázky</h2>
+<p style="margin: 20px 0 0; font-size: 16px; line-height: 28px; color: #6B5443; max-width: 340px">Nenašli ste odpoveď? Napíšte nám, odpovedáme do jedného pracovného dňa.</p>
+<a href="#kontakt" style="margin-top: 26px; display: inline-flex; align-items: center; height: 50px; padding: 0 26px; border: 1.5px solid #351904; border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-decoration: none">KONTAKT</a>
+</div>
+<div style="flex: 1 1 560px; max-width: 723px; min-width: 0">
+<div style="border-bottom: 1px solid #DED2C6">
+<button type="button" aria-expanded="{{a0}}" onClick="{{t0}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border: 0; background: transparent; color: #351904; text-align: left; font-family: Cabin, sans-serif; font-weight: 600; font-size: 19px; line-height: 25px">Koľko vlákniny má jedna porcia?<sc-if value="{{f0}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">–</span></sc-if><sc-if value="{{n0}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">+</span></sc-if></button>
+<sc-if value="{{f0}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding: 0 56px 24px 0; font-size: 16px; line-height: 27px; color: #6B5443">Jedno vrecúško (6,02 g) obsahuje 3,7 g vlákniny. Na 100 g suchého produktu je to 61 g, čo je vysoký obsah vlákniny.</p></sc-if>
+</div>
+<div style="border-bottom: 1px solid #DED2C6">
+<button type="button" aria-expanded="{{a1}}" onClick="{{t1}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border: 0; background: transparent; color: #351904; text-align: left; font-family: Cabin, sans-serif; font-weight: 600; font-size: 19px; line-height: 25px">Aké vlákniny Rootel obsahuje?<sc-if value="{{f1}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">–</span></sc-if><sc-if value="{{n1}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">+</span></sc-if></button>
+<sc-if value="{{f1}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 56px 24px 0; font-size: 16px; line-height: 27px; color: #6B5443">Tri rozpustné vlákniny: PHGG (SolFiber®), akáciovú vlákninu (Emulgold™ Fibre) a rezistentný maltodextrín (Fibersol®-2).</p></sc-if>
+</div>
+<div style="border-bottom: 1px solid #DED2C6">
+<button type="button" aria-expanded="{{a2}}" onClick="{{t2}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border: 0; background: transparent; color: #351904; text-align: left; font-family: Cabin, sans-serif; font-weight: 600; font-size: 19px; line-height: 25px">Nahradí Rootel ovocie a zeleninu?<sc-if value="{{f2}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">–</span></sc-if><sc-if value="{{n2}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">+</span></sc-if></button>
+<sc-if value="{{f2}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 56px 24px 0; font-size: 16px; line-height: 27px; color: #6B5443">Nie. ROOTEL ovocie, zeleninu ani celozrnné potraviny nenahrádza – je doplnkom pestrej stravy.</p></sc-if>
+</div>
+<div style="border-bottom: 1px solid #DED2C6">
+<button type="button" aria-expanded="{{a3}}" onClick="{{t3}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border: 0; background: transparent; color: #351904; text-align: left; font-family: Cabin, sans-serif; font-weight: 600; font-size: 19px; line-height: 25px">Kedy si Rootel dať?<sc-if value="{{f3}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">–</span></sc-if><sc-if value="{{n3}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">+</span></sc-if></button>
+<sc-if value="{{f3}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 56px 24px 0; font-size: 16px; line-height: 27px; color: #6B5443">Tam, kde by ste si dali kávu – ráno, cez prestávku aj poobede. Večer siahnite po Rooteli bez kofeínu.</p></sc-if>
+</div>
+<div style="border-bottom: 1px solid #DED2C6">
+<button type="button" aria-expanded="{{a4}}" onClick="{{t4}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border: 0; background: transparent; color: #351904; text-align: left; font-family: Cabin, sans-serif; font-weight: 600; font-size: 19px; line-height: 25px">Ako Rootel pripravím?<sc-if value="{{f4}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">–</span></sc-if><sc-if value="{{n4}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">+</span></sc-if></button>
+<sc-if value="{{f4}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 56px 24px 0; font-size: 16px; line-height: 27px; color: #6B5443">Jedno vrecúško zalejte vodou s teplotou približne 70 °C a premiešajte. Hodí sa aj do mlieka, s tonikom či do letného drinku.</p></sc-if>
+</div>
+<div style="border-bottom: 1px solid #DED2C6">
+<button type="button" aria-expanded="{{a5}}" onClick="{{t5}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border: 0; background: transparent; color: #351904; text-align: left; font-family: Cabin, sans-serif; font-weight: 600; font-size: 19px; line-height: 25px">Prečo sa volá Rootel?<sc-if value="{{f5}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">–</span></sc-if><sc-if value="{{n5}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 700">+</span></sc-if></button>
+<sc-if value="{{f5}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 56px 24px 0; font-size: 16px; line-height: 27px; color: #6B5443">Root znamená koreň – všetky tri vlákniny v Rooteli majú rastlinný pôvod.</p></sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="background: #351904; color: #F3EEEA; padding: clamp(64px, 7.5vw, 104px) 0 50px">
+<div style="max-width: 1224px; margin: 0 auto; padding: 0 24px">
+<p style="margin: 0; font-family: 'DM Serif Display', serif; font-size: clamp(48px, 7.4vw, 106px); line-height: 1; letter-spacing: -0.01em">Tri vlákniny.<br><span style="color: #E08D00">Jeden denný rituál.</span></p>
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#kupit" style="display: inline-flex; align-items: center; height: 58px; padding: 0 30px; border-radius: 999px; background: #E08D00; color: #351904; font-size: 15px; font-weight: 700; letter-spacing: .02em; text-decoration: none; text-transform: uppercase; white-space: nowrap">Kúpiť od 1,49 € / porcia</a>
+<a href="#vlaknomer" style="display: inline-flex; align-items: center; height: 58px; padding: 0 28px; border-radius: 999px; border: 1.5px solid #F3EEEA; color: #F3EEEA; font-size: 15px; font-weight: 700; letter-spacing: .02em; text-decoration: none; text-transform: uppercase; white-space: nowrap">Spočítať moju vlákninu</a>
+</div>
+<div style="margin-top: clamp(56px, 6vw, 84px); display: flex; flex-wrap: wrap; gap: 40px 0">
+<div style="flex: 0 1 459px; min-width: 0; padding-right: 48px">
+<div style="display: flex; align-items: flex-start; gap: 2px"><img src="./assets/84f70960892aa0382387868e8c50ba51.svg" alt="Rootel" style="display: block; height: 34px; width: auto"><span style="font-size: 10px; line-height: 10px; margin-top: -4px">®</span></div>
+<p style="margin: 8px 0 0; font-size: 11px; font-weight: 700; letter-spacing: .32em">THE FIBRE SHOT</p>
+<p style="margin: 24px 0 0; font-size: 15px; line-height: 24px; color: #E9DFD6; max-width: 400px">Rootel je kávový nápoj s vysokým obsahom vlákniny. Root znamená koreň – všetky tri vlákniny v ňom majú rastlinný pôvod.</p>
+</div>
+<nav aria-label="Obchod" style="flex: 1 1 220px; min-width: 0">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Obchod</h3>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 32px">
+<li><a href="#kupit" style="color: #F3EEEA; text-decoration: none">Rootel s kofeínom</a></li>
+<li><a href="#kupit" style="color: #F3EEEA; text-decoration: none">Rootel bez kofeínu</a></li>
+<li><a href="#predplatne" style="color: #F3EEEA; text-decoration: none">Predplatné</a></li>
+<li><a href="#gastro" style="color: #F3EEEA; text-decoration: none">Gastro &amp; B2B</a></li>
+</ul>
+</nav>
+<nav aria-label="O vláknine" style="flex: 1 1 220px; min-width: 0">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">O vláknine</h3>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 32px">
+<li><a href="#vlaknina" style="color: #F3EEEA; text-decoration: none">Know your fibre</a></li>
+<li><a href="#vlaknomer" style="color: #F3EEEA; text-decoration: none">Vláknomer</a></li>
+<li><a href="#vnutri" style="color: #F3EEEA; text-decoration: none">Čo je vnútri</a></li>
+<li><a href="#recepty" style="color: #F3EEEA; text-decoration: none">Recepty</a></li>
+</ul>
+</nav>
+<nav aria-label="Pomoc" style="flex: 0 1 202px; min-width: 0">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Pomoc</h3>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 32px">
+<li><a href="#faq" style="color: #F3EEEA; text-decoration: none">Časté otázky</a></li>
+<li><a href="#doprava" style="color: #F3EEEA; text-decoration: none">Doprava a platba</a></li>
+<li><a href="#reklamacie" style="color: #F3EEEA; text-decoration: none">Vrátenie a reklamácie</a></li>
+<li><a href="#kontakt" style="color: #F3EEEA; text-decoration: none">Kontakt</a></li>
+</ul>
+</nav>
+</div>
+<div style="margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(243,238,234,.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 14px; line-height: 22px; color: #E9DFD6">
+<span>© 2026 Rootel®. Rootel je registrovaná ochranná známka.</span>
+<span>Obchodné podmienky · Ochrana osobných údajov · Cookies</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7310}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const sel = st.sel || { rozok: true, jablko: true, zelenina: true };
+    const rootel = st.rootel === undefined ? true : st.rootel;
+    const faq = st.faq === undefined ? 0 : st.faq;
+    const foods = [
+      { id: 'rozok', label: 'Rožok alebo biele pečivo', g: 1 },
+      { id: 'chlieb', label: 'Krajec celozrnného chleba', g: 2 },
+      { id: 'vlocky', label: 'Ovsené vločky (40 g)', g: 4 },
+      { id: 'jablko', label: 'Jablko', g: 3 },
+      { id: 'banan', label: 'Banán', g: 3 },
+      { id: 'orechy', label: 'Hrsť orechov', g: 3 },
+      { id: 'zelenina', label: 'Porcia zeleniny', g: 4 },
+      { id: 'strukoviny', label: 'Porcia strukovín', g: 6 }
+    ];
+    const fmt = (v) => { const r = Math.round(v * 10) / 10; return (r % 1 === 0 ? String(r) : r.toFixed(1)).replace('.', ','); };
+    let food = 0;
+    const chips = foods.map((f) => {
+      const on = !!sel[f.id];
+      if (on) food += f.g;
+      return {
+        label: f.label, grams: '~' + f.g + ' g',
+        bg: on ? '#351904' : '#ffffff', fg: on ? '#F3EEEA' : '#351904', weight: on ? 700 : 500,
+        pressed: on ? 'true' : 'false',
+        toggle: () => { const n = Object.assign({}, sel); n[f.id] = !on; this.setState({ sel: n }); }
+      };
+    });
+    const rg = rootel ? 3.7 : 0;
+    const total = food + rg;
+    const foodCap = Math.min(food, 25);
+    const rootCap = Math.min(rg, 25 - foodCap);
+    if (!this._tr) this._tr = (el) => { this.track = el; };
+    const scroll = (d) => () => { if (this.track) this.track.scrollBy({ left: d * 306, behavior: 'smooth' }); };
+    const out = {
+      chips,
+      rootel,
+      rootelPressed: rootel ? 'true' : 'false',
+      rootelOff: !rootel,
+      rootelBg: rootel ? '#E08D00' : '#ffffff',
+      rootelBorder: rootel ? '#E08D00' : '#351904',
+      toggleRootel: () => this.setState({ rootel: !rootel }),
+      addRootel: () => this.setState({ rootel: true }),
+      total: fmt(total),
+      foodPct: (foodCap / 25 * 100).toFixed(1),
+      rootelPct: (rootCap / 25 * 100).toFixed(1),
+      barLabel: 'Z jedla ' + fmt(food) + ' g, z Rootelu ' + fmt(rg) + ' g z odporúčaných 25 g',
+      result: total >= 25 ? 'Odporúčaných 25 g máte dnes splnených.' : 'Do 25 g vám chýba ' + fmt(25 - total) + ' g.',
+      trackRef: this._tr,
+      prev: scroll(-1),
+      next: scroll(1)
+    };
+    for (let i = 0; i < 6; i++) {
+      out['f' + i] = faq === i;
+      out['n' + i] = faq !== i;
+      out['a' + i] = faq === i ? 'true' : 'false';
+      out['t' + i] = () => this.setState({ faq: faq === i ? -1 : i });
+    }
+    return out;
+  }
+}
+</script>
+</body>
+</html>
